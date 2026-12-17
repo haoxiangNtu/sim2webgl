@@ -44,7 +44,7 @@ mesh = ["trimesh>=4.0", "meshio>=5.3"]
 [project.urls]
 Homepage = "https://github.com/haoxiangNtu/sim2webgl"
 Repository = "https://github.com/haoxiangNtu/sim2webgl"
-"Sim2WebGL Pro (1M+ faces & X/Y/Z slicer)" = "https://lhxplorer3.gumroad.com/l/sim2webgl-pro"
+"Sim2WebGL Pro (Large Meshes)" = "https://lhxplorer3.gumroad.com/l/sim2webgl-pro"
 
 [project.scripts]
 sim2webgl = "sim2webgl.cli:main"
