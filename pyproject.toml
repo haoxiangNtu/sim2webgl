@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim2webgl"
+version = "0.1.0"
+description = "Convert 3D FEM, DEM, CFD, and STL meshes into a single self-contained offline WebGL2 HTML file."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+  {name = "Haoxiang Li", email = "757495311lhx@gmail.com"}
+]
+requires-python = ">=3.9"
+dependencies = [
+  "numpy>=1.22",
+]
+keywords = [
+  "fem",
+  "fea",
+  "cfd",
+  "dem",
+  "webgl2",
+  "vtk",
+  "stl",
+  "fenics",
+  "abaqus",
+  "openfoam",
+  "chrono",
+  "scientific-visualization",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Visualization",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+mesh = ["trimesh>=4.0", "meshio>=5.3"]
+
+[project.urls]
+Homepage = "https://github.com/haoxiangNtu/sim2webgl"
+Repository = "https://github.com/haoxiangNtu/sim2webgl"
+"Sim2WebGL Pro (1M+ faces & X/Y/Z slicer)" = "https://lhxplorer3.gumroad.com/l/sim2webgl-pro"
+
+[project.scripts]
+sim2webgl = "sim2webgl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
