@@ -34,8 +34,8 @@ def _make_demo_arch_mesh() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
             faces.append([a, b, c])
             faces.append([a, c, d])
     faces_arr = np.asarray(faces, dtype=np.uint32)
-    crown = np.sin(UU).ravel()
-    edge = 1.0 - (np.abs(VV).ravel() / 18.0) ** 2
+    crown = np.clip(np.sin(UU).ravel(), 0.0, 1.0)
+    edge = np.clip(1.0 - (np.abs(VV).ravel() / 18.0) ** 2, 0.0, 1.0)
     stress_mpa = (14.0 + 96.0 * (crown ** 2.2) * (0.45 + 0.55 * edge)).astype(np.float32)
     return verts, faces_arr, stress_mpa
 
